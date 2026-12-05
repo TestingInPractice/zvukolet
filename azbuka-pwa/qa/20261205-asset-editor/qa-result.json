@@ -1,0 +1,45 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "viewport": "1280x800",
+  "editor": {
+    "fileInputs": 4,
+    "initialAudioSources": [
+      "/audio/letter-а.wav",
+      "/audio/rhyme-а.wav",
+      "/audio/melody-а.wav"
+    ],
+    "uploadedImageDataUrlLength": 374,
+    "uploadedAudioDataUrlLengths": [
+      3282,
+      3922,
+      4350
+    ]
+  },
+  "storedBindings": {
+    "imagePrefix": "data:image/svg+xml;base6",
+    "imageLength": 374,
+    "letterAudioPrefix": "data:audio/wav;b",
+    "letterAudioLength": 3282,
+    "rhymeAudioPrefix": "data:audio/wav;b",
+    "rhymeAudioLength": 3922,
+    "melodyAudioPrefix": "data:audio/wav;b",
+    "melodyAudioLength": 4350
+  },
+  "view": {
+    "imageNaturalSize": {
+      "naturalWidth": 150,
+      "naturalHeight": 150
+    },
+    "alphabetAudioMessage": "Аудио воспроизведено",
+    "rhymeAudioMessage": "Аудио воспроизведено",
+    "musicAudioMessage": "Аудио воспроизведено",
+    "debugUsesCompactLabel": true
+  },
+  "reload": {
+    "imageStillEmbedded": true,
+    "word": "Ананас"
+  },
+  "consoleMessages": [],
+  "pageErrors": [],
+  "failedRequests": []
+}

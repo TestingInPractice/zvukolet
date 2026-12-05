@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans", "Segoe UI", sans-serif;
+  background: #F5F0E8;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #F5F0E8;
+  color: #2D2D2D;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: calc(var(--safe-top) + 1rem);
+  padding-right: calc(var(--safe-right) + 1rem);
+  padding-bottom: calc(var(--safe-bottom) + 1.5rem);
+  padding-left: calc(var(--safe-left) + 1rem);
+}
+
+.phone-card {
+  border: 1px solid #E4DCCF;
+  border-radius: 1.5rem;
+  background: #FFFFFF;
+}
+
+@keyframes notice-flash {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.98);
+    filter: brightness(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.notice-flash {
+  animation: notice-flash 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-flash {
+    animation: none;
+  }
+}
