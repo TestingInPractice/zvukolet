@@ -1,4 +1,4 @@
-const CACHE_NAME = "kidsphone-azbuka-v3";
+const CACHE_NAME = "kidsphone-azbuka-v4";
 const SCOPE_URL = new URL(self.registration.scope);
 const BASE_PATH = SCOPE_URL.pathname.endsWith("/")
   ? SCOPE_URL.pathname

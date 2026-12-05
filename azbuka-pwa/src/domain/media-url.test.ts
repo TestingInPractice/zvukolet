@@ -2,13 +2,22 @@ import { describe, expect, it } from "vitest";
 import { describeMediaKey, resolveMediaUrl } from "./media-url";
 
 describe("given a media key", () => {
-  it("then prefixes relative asset paths with a slash", () => {
+  it("then prefixes relative asset paths with the root base", () => {
     expect(resolveMediaUrl("images/а.svg")).toBe("/images/а.svg");
     expect(resolveMediaUrl("audio/letter-а.wav")).toBe("/audio/letter-а.wav");
   });
 
+  it("then prefixes relative asset paths with a configured subpath base", () => {
+    expect(resolveMediaUrl("images/а.svg", "/zvukolet/azbuka/")).toBe(
+      "/zvukolet/azbuka/images/а.svg",
+    );
+    expect(resolveMediaUrl("audio/letter-а.wav", "/zvukolet/azbuka")).toBe(
+      "/zvukolet/azbuka/audio/letter-а.wav",
+    );
+  });
+
   it("then keeps root-relative paths untouched", () => {
-    expect(resolveMediaUrl("/images/а.svg")).toBe("/images/а.svg");
+    expect(resolveMediaUrl("/images/а.svg", "/zvukolet/azbuka/")).toBe("/images/а.svg");
   });
 
   it("then keeps data, blob and http URLs untouched", () => {

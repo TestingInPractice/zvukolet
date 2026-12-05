@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:8099/zvukolet/azbuka/#/view/%D0%B0",
+  "image": {
+    "src": "http://127.0.0.1:8099/zvukolet/azbuka/images/%D0%B0.svg",
+    "complete": true,
+    "naturalWidth": 150
+  },
+  "missingImageMessage": false,
+  "missingAudioMessage": false,
+  "pageErrors": [],
+  "failedRequests": []
+}

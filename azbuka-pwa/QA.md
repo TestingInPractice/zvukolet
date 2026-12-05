@@ -32,7 +32,15 @@ bun run build
 - Service worker зарегистрирован со scope `http://127.0.0.1:8099/zvukolet/azbuka/`.
 - Ошибок страницы и failed requests: 0.
 
+## Проверка путей к встроенным медиа
+
+- Открыта буква `а` на `http://127.0.0.1:8099/zvukolet/azbuka/#/view/а`.
+- Картинка загрузилась с `/zvukolet/azbuka/images/а.svg`, `naturalWidth = 150`.
+- Сообщений `Картинка не найдена` и `Аудиофайл не найден` нет.
+- Ошибок страницы и failed requests: 0.
+
 ## Evidence
 
 `qa/20261205-asset-editor/qa-result.json` и скриншоты в той же папке.
 `qa/20261205-gh-pages/qa-result.json` для проверки подпути.
+`qa/20261205-media-base/qa-result.json` для проверки путей к встроенным медиа.

@@ -191,6 +191,70 @@ describe("given a library without demo data", () => {
     expect(next.demoSeedVersion).toBe(DEMO_SEED_VERSION);
   });
 
+  it("then a version 2 built-in set with words but no assets gains demo assets", () => {
+    const library = createEmptyLibrary();
+    const first = getLetterContent(library.sets[0].pack, "а");
+    expect(first).toBeDefined();
+    if (!first) {
+      return;
+    }
+    const wordsOnlySet = {
+      ...library.sets[0],
+      pack: updateLetterContent(library.sets[0].pack, {
+        ...first,
+        alphabet: { imageKey: "", wordRu: "Ананас", letterAudioKey: "" },
+        rhyme: { text: "Ананас растет на юге.", audioKey: "" },
+        melody: { title: "Мелодия «А»", audioKey: "" },
+      }),
+    };
+    const legacy = {
+      ...library,
+      sets: [wordsOnlySet],
+      demoSeedVersion: 2 as const,
+    };
+
+    const next = ensureDemoSets(legacy);
+
+    expect(getLetterContent(next.sets[0].pack, "а")).toMatchObject({
+      alphabet: {
+        imageKey: "images/а.svg",
+        wordRu: "Ананас",
+        letterAudioKey: "audio/letter-а.wav",
+      },
+      rhyme: { text: "Ананас растет на юге.", audioKey: "audio/rhyme-а.wav" },
+      melody: { title: "Мелодия «А»", audioKey: "audio/melody-а.wav" },
+    });
+    expect(next.demoSeedVersion).toBe(DEMO_SEED_VERSION);
+  });
+
+  it("then a version 2 custom set is not filled with demo assets", () => {
+    const library = createEmptyLibrary();
+    const first = getLetterContent(library.sets[0].pack, "а");
+    expect(first).toBeDefined();
+    if (!first) {
+      return;
+    }
+    const customSet = {
+      ...library.sets[0],
+      name: "Мой набор",
+      pack: updateLetterContent(library.sets[0].pack, {
+        ...first,
+        alphabet: { imageKey: "", wordRu: "Мой ананас", letterAudioKey: "" },
+      }),
+    };
+    const legacy = {
+      ...library,
+      sets: [customSet],
+      demoSeedVersion: 2 as const,
+    };
+
+    const next = ensureDemoSets(legacy);
+
+    expect(getLetterContent(next.sets[0].pack, "а")?.alphabet.imageKey).toBe("");
+    expect(getLetterContent(next.sets[0].pack, "а")?.alphabet.wordRu).toBe("Мой ананас");
+    expect(next.demoSeedVersion).toBe(DEMO_SEED_VERSION);
+  });
+
   it("then a seeded library is returned unchanged on subsequent calls", () => {
     const seeded = ensureDemoSets(createEmptyLibrary());
 

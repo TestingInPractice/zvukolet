@@ -39,7 +39,7 @@ export type ContentSet = {
   pack: ContentPack;
 };
 
-export type DemoSeedVersion = 1 | 2;
+export type DemoSeedVersion = 1 | 2 | 3;
 
 export type ContentLibrary = {
   schemaVersion: 1;
@@ -49,7 +49,7 @@ export type ContentLibrary = {
 };
 
 export const DEMO_SET_NAME = "Набор №2";
-export const DEMO_SEED_VERSION = 2 as const;
+export const DEMO_SEED_VERSION = 3 as const;
 
 export type ValidationResult = {
   ok: boolean;
@@ -158,11 +158,52 @@ function hasAnyContent(pack: ContentPack): boolean {
   return pack.letters.some((letter) => countFilledBindings(letter) > 0);
 }
 
-function fillEmptyDemoSet(set: ContentSet, variant: DemoVariant): ContentSet {
-  if (hasAnyContent(set.pack)) {
+function isBuiltInDemoSet(set: ContentSet): boolean {
+  return set.name === "Набор №1" || set.name === DEMO_SET_NAME;
+}
+
+function fillMissingDemoAssets(set: ContentSet, variant: DemoVariant): ContentSet {
+  if (!isBuiltInDemoSet(set) || !hasAnyContent(set.pack)) {
     return set;
   }
-  return { ...set, pack: createDemoPack(variant) };
+
+  const demoPack = createDemoPack(variant);
+  let changed = false;
+  const letters = set.pack.letters.map((letter) => {
+    const demo = getLetterContent(demoPack, letter.letterId);
+    if (!demo) {
+      return letter;
+    }
+    const next: LetterContent = {
+      ...letter,
+      alphabet: {
+        ...letter.alphabet,
+        imageKey: letter.alphabet.imageKey || demo.alphabet.imageKey,
+        letterAudioKey: letter.alphabet.letterAudioKey || demo.alphabet.letterAudioKey,
+      },
+      rhyme: {
+        ...letter.rhyme,
+        audioKey: letter.rhyme.audioKey || demo.rhyme.audioKey,
+      },
+      melody: {
+        ...letter.melody,
+        audioKey: letter.melody.audioKey || demo.melody.audioKey,
+      },
+    };
+    if (JSON.stringify(next) !== JSON.stringify(letter)) {
+      changed = true;
+    }
+    return next;
+  });
+
+  return changed ? { ...set, pack: { ...set.pack, letters } } : set;
+}
+
+function migrateDemoSet(set: ContentSet, variant: DemoVariant): ContentSet {
+  if (!hasAnyContent(set.pack)) {
+    return { ...set, pack: createDemoPack(variant) };
+  }
+  return fillMissingDemoAssets(set, variant);
 }
 
 export function ensureDemoSets(library: ContentLibrary): ContentLibrary {
@@ -172,7 +213,7 @@ export function ensureDemoSets(library: ContentLibrary): ContentLibrary {
 
   const variants: readonly DemoVariant[] = ["alternate", "primary"];
   const nextSets = library.sets.map((set, index) => (
-    index < variants.length ? fillEmptyDemoSet(set, variants[index]) : set
+    index < variants.length ? migrateDemoSet(set, variants[index]) : set
   ));
   const sets = nextSets.length < 2
     ? [...nextSets, createSet(DEMO_SET_NAME, createDemoPack("primary"))]

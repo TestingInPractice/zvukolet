@@ -1,14 +1,19 @@
-const ABSOLUTE_URL_PATTERN = /^(?:https?:|data:|blob:)/i;
+const ABSOLUTE_URL_PATTERN = /^(?:https?:|data:|blob:|\/)/i;
 
-export function resolveMediaUrl(key: string): string {
+function joinBase(baseUrl: string, path: string): string {
+  const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  return `${base}${path.replace(/^\.?\//, "")}`;
+}
+
+export function resolveMediaUrl(key: string, baseUrl = import.meta.env.BASE_URL): string {
   const trimmed = key.trim();
   if (trimmed === "") {
     return "";
   }
-  if (trimmed.startsWith("/") || ABSOLUTE_URL_PATTERN.test(trimmed)) {
+  if (ABSOLUTE_URL_PATTERN.test(trimmed)) {
     return trimmed;
   }
-  return `/${trimmed}`;
+  return joinBase(baseUrl, trimmed);
 }
 
 export function describeMediaKey(key: string): string {
