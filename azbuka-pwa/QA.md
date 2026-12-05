@@ -24,6 +24,15 @@ bun run build
 
 Результат: 46 тестов, typecheck и build проходят.
 
+## Проверка подпути GitHub Pages
+
+- Сборка: `bunx vite build --base=/zvukolet/azbuka/`.
+- Локальный сервер: `http://127.0.0.1:8099/zvukolet/azbuka/`.
+- Заголовок, манифест, кнопка `Включить`, переход в `#/phone` и кнопка `Наборы слов` работают.
+- Service worker зарегистрирован со scope `http://127.0.0.1:8099/zvukolet/azbuka/`.
+- Ошибок страницы и failed requests: 0.
+
 ## Evidence
 
 `qa/20261205-asset-editor/qa-result.json` и скриншоты в той же папке.
+`qa/20261205-gh-pages/qa-result.json` для проверки подпути.

@@ -23,6 +23,18 @@ bun run preview
 
 `bun run build` кладёт production-сборку в `dist/`.
 
+## Деплой в GitHub Pages
+
+Приложение публикуется под префиксом `/zvukolet/azbuka/`:
+
+```bash
+bun run typecheck
+bunx vite build --base=/zvukolet/azbuka/
+```
+
+Содержимое `dist/` копируется в папку `azbuka/` ветки `gh-pages`.
+Публичный адрес: `https://testinginpractice.github.io/zvukolet/azbuka/`.
+
 ## Редактор ассетов
 
 В редакторе буквы у каждого медиаполя есть:

@@ -2,14 +2,14 @@
   "name": "Смартфон. Азбука в стихах",
   "short_name": "Азбука",
   "description": "Азбука в стихах с крупными кнопками и локальным набором слов",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#F5F0E8",
   "theme_color": "#F5F0E8",
   "icons": [
     {
-      "src": "/icons/icon.svg",
+      "src": "icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

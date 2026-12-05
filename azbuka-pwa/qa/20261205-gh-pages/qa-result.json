@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:8099/zvukolet/azbuka/",
+  "title": "Смартфон. Азбука в стихах",
+  "manifest": "http://127.0.0.1:8099/zvukolet/azbuka/manifest.webmanifest",
+  "startButtonCount": 1,
+  "urlAfterStart": "http://127.0.0.1:8099/zvukolet/azbuka/#/phone",
+  "setsButtonCount": 1,
+  "serviceWorkerScope": "http://127.0.0.1:8099/zvukolet/azbuka/",
+  "pageErrors": [],
+  "failedRequests": []
+}
