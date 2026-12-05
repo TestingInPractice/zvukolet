@@ -1,0 +1,13 @@
+{
+  "inputDemoSeedVersion": 2,
+  "outputDemoSeedVersion": 3,
+  "wordPreserved": "Ананас",
+  "filledAssets": {
+    "imageKey": "images/а.svg",
+    "letterAudioKey": "audio/letter-а.wav",
+    "rhymeAudioKey": "audio/rhyme-а.wav",
+    "melodyAudioKey": "audio/melody-а.wav"
+  },
+  "missingImageMessage": false,
+  "missingAudioMessage": false
+}

@@ -1,0 +1,14 @@
+{
+  "url": "https://testinginpractice.github.io/zvukolet/azbuka/#/view/%D0%B0",
+  "image": {
+    "src": "https://testinginpractice.github.io/zvukolet/azbuka/images/%D0%B0.svg",
+    "complete": true,
+    "naturalWidth": 150
+  },
+  "missingImageMessage": false,
+  "missingAudioMessage": false,
+  "serviceWorkerScope": "https://testinginpractice.github.io/zvukolet/azbuka/",
+  "cacheNames": ["kidsphone-azbuka-v4"],
+  "pageErrors": [],
+  "failedRequests": []
+}
