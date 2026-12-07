@@ -9,7 +9,7 @@ type PhoneShellProps = {
 export function PhoneShell({ children, onPowerClick, poweredOn }: PhoneShellProps) {
   return (
     <main className="app-shell flex justify-center bg-cream font-sans text-ink">
-      <section className="w-full max-w-[560px]">
+      <section className="w-full max-w-[393px] rounded-[28px] border border-line p-4 shadow-sm">
         <header className="mb-5 flex items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-extrabold tracking-tight text-ink">Азбука в стихах</h1>
