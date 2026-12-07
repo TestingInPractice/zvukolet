@@ -32,6 +32,7 @@ import { LetterEditor } from "./components/LetterEditor";
 import { ModeIndicator } from "./components/ModeIndicator";
 import { PhoneShell } from "./components/PhoneShell";
 import { SetSelector } from "./components/SetSelector";
+import { DonateFlow } from "./components/DonateFlow";
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
@@ -39,6 +40,7 @@ export default function App() {
   const [library, setLibrary] = useState<ContentLibrary>(() => loadLibrary());
   const [audioResult, setAudioResult] = useState<AudioResult | null>(null);
   const [notice, setNotice] = useState("");
+  const [donateOpen, setDonateOpen] = useState(false);
   const activeSet = getActiveSet(library);
   const pack = activeSet.pack;
 
@@ -226,13 +228,22 @@ export default function App() {
           sets={library.sets}
         />
         <ModeIndicator mode={device.mode} onSelect={handleSelectMode} />
-        <button
-          type="button"
-          onClick={() => navigate({ name: "constructor" })}
-          className="min-h-[64px] w-full rounded-2xl bg-surface font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] active:bg-peach/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
-        >
-          Наборы слов
-        </button>
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => navigate({ name: "constructor" })}
+            className="min-h-[64px] rounded-2xl bg-surface px-3 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] active:bg-peach/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
+          >
+            Наборы слов
+          </button>
+          <button
+            type="button"
+            onClick={() => setDonateOpen(true)}
+            className="min-h-[64px] rounded-2xl bg-sun px-3 font-semibold text-ink shadow-sm transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
+          >
+            Поддержать проект
+          </button>
+        </div>
         <Keypad letters={LETTERS} onSelect={handleSelectLetter} />
       </div>
     );
@@ -310,6 +321,7 @@ export default function App() {
         </p>
       )}
       {screen}
+      {donateOpen && <DonateFlow onClose={() => setDonateOpen(false)} />}
     </PhoneShell>
   );
 }
