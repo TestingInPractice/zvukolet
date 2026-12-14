@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="drawio-wireframes" version="1.0">
+  <diagram id="wireflow" name="Азбука: взрослый сценарий">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Азбука: взрослый сценарий" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="80" y="30" width="1180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs" value="" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="300" height="314" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-notch" value="" style="rounded=1;fillColor=#DDDDDD;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="200" y="125" width="60" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-title" value="Наборы слов" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="94" y="132" width="248" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-power" value="" style="ellipse;whiteSpace=wrap;fillColor=#FF6B6B;strokeColor=#333333;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="352" y="136" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-home" value="" style="rounded=1;fillColor=#DDDDDD;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="200" y="425" width="60" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-el-0" value="Выберите набор" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#222222;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="94" y="168" width="272" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-el-1-item-0" value="Мой набор (активный)" style="rounded=1;whiteSpace=wrap;fillColor=#FFD93D;strokeColor=#B89A00;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="94" y="200" width="272" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-el-1-item-1" value="Животные" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;fontSize=11;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="94" y="238" width="272" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-el-1-item-2" value="Еда" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;fontSize=11;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="94" y="276" width="272" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-el-2-btn-0" value="Открыть" style="rounded=1;whiteSpace=wrap;fillColor=#4ECDC4;strokeColor=#2F9E95;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="94" y="316" width="132" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-el-2-btn-1" value="Создать" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="234" y="316" width="132" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-el-3" value="Импорт и экспорт" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="94" y="368" width="272" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-packs-el-4" value="Вход без удержания кнопки" style="rounded=1;whiteSpace=wrap;fillColor=#EEEEEE;strokeColor=#999999;fontSize=9;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="94" y="400" width="195" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="note-packs" value="вход без удержания кнопки" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="80" y="442" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor" value="" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="120" width="300" height="436" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-notch" value="" style="rounded=1;fillColor=#DDDDDD;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="640" y="125" width="60" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-title" value="Редактор буквы" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="534" y="132" width="248" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-power" value="" style="ellipse;whiteSpace=wrap;fillColor=#FF6B6B;strokeColor=#333333;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="792" y="136" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-home" value="" style="rounded=1;fillColor=#DDDDDD;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="640" y="547" width="60" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-el-0" value="А" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="534" y="168" width="272" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-el-1" value="Слово: Арбуз" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;fontSize=11;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="534" y="220" width="272" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-el-2" value="Картинка: arbuz.png" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;fontSize=11;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="534" y="276" width="272" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-el-3" value="Звук буквы: letter-a.mp3" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;fontSize=11;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="534" y="332" width="272" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-el-4" value="Стих: 2-4 строки" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;fontSize=11;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="534" y="388" width="272" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-el-5" value="Мелодия: melody-a.mp3" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;fontSize=11;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="534" y="444" width="272" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-el-6-btn-0" value="Отменить" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="534" y="500" width="132" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-editor-el-6-btn-1" value="Сохранить" style="rounded=1;whiteSpace=wrap;fillColor=#4ECDC4;strokeColor=#2F9E95;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="674" y="500" width="132" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="note-editor" value="валидация обязательных полей" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="520" y="564" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-saved" value="" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="960" y="120" width="300" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-saved-notch" value="" style="rounded=1;fillColor=#DDDDDD;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="125" width="60" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-saved-title" value="Сохранено" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="974" y="132" width="248" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-saved-power" value="" style="ellipse;whiteSpace=wrap;fillColor=#FF6B6B;strokeColor=#333333;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1232" y="136" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-saved-home" value="" style="rounded=1;fillColor=#DDDDDD;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="351" width="60" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-saved-el-1" value="Сохранено" style="rounded=1;whiteSpace=wrap;fillColor=#96CEB4;strokeColor=#6FAF8F;fontSize=9;fontStyle=1;fontColor=#1F3D2E;" vertex="1" parent="1">
+          <mxGeometry x="974" y="200" width="83" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-saved-el-2" value="Набор обновлен" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#333333;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="974" y="230" width="272" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-saved-el-3" value="Ошибок нет" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#333333;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="974" y="262" width="272" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="screen-saved-el-4-btn-0" value="К списку наборов" style="rounded=1;whiteSpace=wrap;fillColor=#4ECDC4;strokeColor=#2F9E95;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="974" y="294" width="272" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="note-saved" value="успешное сохранение" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="960" y="368" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-1" value="выбрать букву" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeWidth=2;strokeColor=#666666;fontSize=11;" edge="1" source="screen-packs" target="screen-editor" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-2" value="сохранить" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeWidth=2;strokeColor=#666666;fontSize=11;" edge="1" source="screen-editor" target="screen-saved" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Legend: rounded box = screen, red = power, yellow = active mode, dashed = image placeholder, grid = keypad, arrow = user action. Status: concept." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#555555;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="80" y="596" width="1180" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
