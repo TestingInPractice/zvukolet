@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Варианты плитки буквы</title>
+<style>
+  :root{
+    --cream:#F5F0E8;--surface:#fff;--ink:#2D2D2D;--ink-soft:#444;
+    --line:#E4DCCF;--sky:#45B7D1;--sun:#FFD93D;--mint:#96CEB4;--coral:#FF6B6B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Noto Sans","Segoe UI",sans-serif}
+  .wrap{max-width:460px;margin:0 auto;padding:22px 14px 70px}
+  h1{font-size:19px;margin:0 0 4px}
+  .sub{font-size:13px;color:var(--ink-soft);margin:0 0 22px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:22px}
+  .vhead{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+  .vtag{font-weight:800;font-size:14px}
+  .rec{font-size:11px;font-weight:800;color:#fff;background:var(--sky);border-radius:999px;padding:2px 8px}
+  .vdesc{font-size:12px;color:var(--ink-soft);margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .tile{min-width:0;font-weight:800}
+
+  .v-cur .tile{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.05);
+    display:flex;align-items:center;justify-content:center;gap:4px;min-height:72px;padding:4px}
+  .v-cur b{font-size:26px;line-height:1}
+  .v-cur img{width:36px;height:36px;border-radius:10px;background:var(--cream);object-fit:contain;border:1px solid var(--line)}
+
+  .v-big .tile{background:#fff;border:1px solid var(--line);border-radius:16px;
+    display:flex;align-items:center;justify-content:center;min-height:82px}
+  .v-big b{font-size:42px;line-height:1}
+
+  .v-stack .tile{background:#fff;border:1px solid var(--line);border-radius:16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:94px}
+  .v-stack b{font-size:26px;line-height:1}
+  .v-stack img{width:34px;height:34px;border-radius:8px;object-fit:contain}
+
+  .v-photo .tile{position:relative;border-radius:16px;overflow:hidden;min-height:86px;border:1px solid var(--line)}
+  .v-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--cream)}
+  .v-photo .badge{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:999px;background:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+
+  .v-word .tile{background:#fff;border:1px solid var(--line);border-radius:16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:82px}
+  .v-word b{font-size:32px;line-height:1}
+  .v-word span{font-size:10px;letter-spacing:.5px;color:var(--ink-soft);margin-top:2px}
+
+  .v-circle .tile{background:#fff;border:1px solid var(--line);border-radius:999px;
+    display:flex;align-items:center;justify-content:center;gap:2px;min-height:80px}
+  .v-circle b{font-size:24px}
+  .v-circle img{width:30px;height:30px;border-radius:8px;object-fit:contain}
+
+  .v-flat .tile{background:transparent;border:0;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;min-height:74px}
+  .v-flat b{font-size:46px;line-height:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Плитка буквы: 6 вариантов</h1>
+  <p class="sub">Сверху вниз. Это макет на реальных картинках, ширина как у iPhone. Скажи номер варианта.</p>
+  <div id="root"></div>
+</div>
+<script>
+  const PREFIX = "file:///Users/halapinvv/Documents/Agents/KidsPhoneAzbuka/public/images/generated/thumbs/set-1/";
+  const letters = [
+    { c: "а", w: "АРБУЗ",    img: "01-pineapple.webp" },
+    { c: "б", w: "БАНАН",    img: "02-squirrel.webp" },
+    { c: "в", w: "ВИНОГРАД", img: "03-wolf.webp" },
+    { c: "г", w: "ГРИБ",     img: "04-goose.webp" },
+    { c: "д", w: "ДОМ",      img: "05-woodpecker.webp" },
+    { c: "е", w: "ЕЛЬ",      img: "06-raccoon.webp" },
+    { c: "ё", w: "ЁЖ",       img: "07-decorated-new-year-fir-tree.webp" },
+    { c: "ж", w: "ЖУК",      img: "08-giraffe.webp" }
+  ];
+
+  const tiles = {
+    "cur":     (l) => `<div class="tile"><b>${l.c}</b><img src="${PREFIX}${l.img}" alt=""></div>`,
+    "big":     (l) => `<div class="tile"><b>${l.c}</b></div>`,
+    "stack":   (l) => `<div class="tile"><b>${l.c}</b><img src="${PREFIX}${l.img}" alt=""></div>`,
+    "photo":   (l) => `<div class="tile"><img src="${PREFIX}${l.img}" alt=""><span class="badge">${l.c}</span></div>`,
+    "word":    (l) => `<div class="tile"><b>${l.c}</b><span>${l.w}</span></div>`,
+    "circle":  (l) => `<div class="tile"><b>${l.c}</b><img src="${PREFIX}${l.img}" alt=""></div>`,
+    "flat":    (l) => `<div class="tile"><b>${l.c}</b></div>`
+  };
+
+  const variants = [
+    { key: "cur",    tag: "0. Сейчас (для сравнения)", desc: "Квадратик: буква + маленькая картинка справа.", rec: false },
+    { key: "big",    tag: "1. Только крупная буква",   desc: "Одна большая буква по центру, без картинки. Максимум читаемости.", rec: true },
+    { key: "stack",  tag: "2. Буква сверху + картинка снизу", desc: "Крупная буква, под ней маленькая картинка. Баланс читаемости и ассоциации.", rec: true },
+    { key: "photo",  tag: "3. Картинка на весь тайл + буква-бейдж", desc: "Иллюстрация заполняет плитку, буква в углу. Самое яркое.", rec: false },
+    { key: "word",   tag: "4. Буква + слово (без картинки)", desc: "Крупная буква и слово под ней. Текст вместо иллюстрации.", rec: false },
+    { key: "circle", tag: "5. Круглый тайл", desc: "Вместо скруглённого квадрата круг, буква + маленькая картинка.", rec: false },
+    { key: "flat",   tag: "6. Без плашки, только буква", desc: "Нет белого квадрата: просто большая буква на фоне экрана.", rec: false }
+  ];
+
+  const root = document.getElementById("root");
+  root.innerHTML = variants.map((v) => `
+    <div class="card v-${v.key}">
+      <div class="vhead"><span class="vtag">${v.tag}</span>${v.rec ? '<span class="rec">рекомендую</span>' : ""}</div>
+      <p class="vdesc">${v.desc}</p>
+      <div class="grid">${letters.map((l) => tiles[v.key](l)).join("")}</div>
+    </div>
+  `).join("");
+</script>
+</body>
+</html>
