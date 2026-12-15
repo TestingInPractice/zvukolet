@@ -13,8 +13,7 @@ const MODES: readonly Mode[] = ["alphabet", "rhyme", "music"];
 export function HomeControls({ activeSetId, mode, onSelectMode, onSelectSet, sets }: HomeControlsProps) {
   return (
     <div className="rounded-card bg-surface p-3 shadow-sm ring-1 ring-line">
-      <p className="text-xs uppercase tracking-wide text-ink-soft">Набор</p>
-      <div className="-mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Наборы">
+      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Наборы">
         {sets.map((set) => (
           <button
             key={set.id}
@@ -32,8 +31,7 @@ export function HomeControls({ activeSetId, mode, onSelectMode, onSelectSet, set
         ))}
       </div>
       <div className="mt-3 border-t border-line pt-3">
-        <p className="text-xs uppercase tracking-wide text-ink-soft">Режим</p>
-        <div className="mt-2 grid grid-cols-3 gap-2" role="group" aria-label="Выбор режима">
+        <div className="grid grid-cols-3 gap-2" role="group" aria-label="Выбор режима">
           {MODES.map((item) => (
             <button
               key={item}

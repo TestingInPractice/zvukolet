@@ -9,7 +9,7 @@ const sets = [
 ];
 
 describe("given compact home controls", () => {
-  it("then set and mode choices share one card with a single regime label", () => {
+  it("then set and mode choices share one card with only button inscriptions", () => {
     const html = renderToStaticMarkup(
       createElement(HomeControls, {
         activeSetId: "set-1",
@@ -22,7 +22,8 @@ describe("given compact home controls", () => {
 
     expect(html).toContain('aria-label="Наборы"');
     expect(html).toContain('aria-label="Выбор режима"');
-    expect((html.match(/Режим/g) ?? [])).toHaveLength(1);
+    expect(html).not.toContain(">Набор</p>");
+    expect(html).not.toContain(">Режим</p>");
     expect(html).toContain("Набор №1");
     expect(html).toContain("Набор №2");
     expect(html).toContain("Алфавит");
