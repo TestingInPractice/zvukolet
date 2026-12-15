@@ -9,8 +9,9 @@ const MODES: readonly Mode[] = ["alphabet", "rhyme", "music"];
 
 export function ModeIndicator({ mode, onSelect }: ModeIndicatorProps) {
   return (
-    <div className="rounded-card bg-surface p-3 shadow-sm ring-1 ring-line">
-      <div className="grid grid-cols-3 gap-2" role="group" aria-label="Режим">
+    <div className="space-y-3 rounded-card bg-surface p-3 shadow-sm ring-1 ring-line">
+      <p className="text-xs uppercase tracking-wide text-ink-soft">Режим</p>
+      <div className="grid grid-cols-3 gap-2" role="group" aria-label="Выбор режима">
         {MODES.map((item) => (
           <button
             key={item}
