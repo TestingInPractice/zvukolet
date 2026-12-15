@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   DEMO_SEED_VERSION,
   DEMO_SET_NAME,
+  MODE_SHORT_LABELS,
   addSet,
   countFilledBindings,
   createEmptyLibrary,
@@ -20,6 +21,16 @@ import {
 } from "./content";
 import { createDemoPack } from "./demo-pack";
 import { LETTER_IDS } from "./letters";
+
+describe("given compact mode labels", () => {
+  it("then rhyme is shortened and all three modes stay distinct", () => {
+    expect(MODE_SHORT_LABELS).toEqual({
+      alphabet: "Алфавит",
+      rhyme: "Стихи",
+      music: "Музыка",
+    });
+  });
+});
 
 describe("given an empty content pack", () => {
   it("then every fixed letter has an empty binding record", () => {

@@ -69,6 +69,12 @@ export const MODE_LABELS: Record<Mode, string> = {
   music: "Музыка",
 };
 
+export const MODE_SHORT_LABELS: Record<Mode, string> = {
+  alphabet: "Алфавит",
+  rhyme: "Стихи",
+  music: "Музыка",
+};
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
