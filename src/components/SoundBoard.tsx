@@ -40,16 +40,16 @@ export function SoundBoard({ letterId, onBack, onNavigateLetter }: SoundBoardPro
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center gap-3">
         <button
           type="button"
+          aria-label="Назад"
           onClick={onBack}
-          aria-label="Назад к букве"
           className="min-h-[56px] rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
         >
           ← Назад
         </button>
-        <p className="text-sm font-semibold text-ink-soft">Как говорить</p>
+        <p className="text-sm font-semibold text-ink-soft">Как произносить букву {letterId}</p>
       </div>
 
       <section className="rounded-card bg-surface p-5 text-center shadow-sm ring-1 ring-line">
@@ -107,7 +107,22 @@ export function SoundBoard({ letterId, onBack, onNavigateLetter }: SoundBoardPro
         )}
       </section>
 
-      <SourcesPanel variant="letter" />
+      {guide.detailText ? (
+        <section className="rounded-card bg-surface p-4 text-left shadow-sm ring-1 ring-line">
+          <p className="text-sm font-semibold text-ink-soft">Подробно об укладе</p>
+          <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-ink">{guide.detailText}</p>
+          {guide.detailImageKey && (
+            <img
+              src={`${import.meta.env.BASE_URL}images/${guide.detailImageKey}`}
+              alt={guide.detailImageAlt ?? "Артикуляционный уклад"}
+              className="mt-4 w-full rounded-xl object-contain"
+              loading="lazy"
+            />
+          )}
+        </section>
+      ) : (
+        <SourcesPanel variant="letter" />
+      )}
 
       <button
         type="button"

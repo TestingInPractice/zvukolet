@@ -64,6 +64,31 @@ describe("letter articulation records", () => {
   });
 });
 
+describe("docx articulation details", () => {
+  const DOCX_COVERED = LETTER_IDS.filter((letterId) => !["ц", "ъ", "ь"].includes(letterId));
+
+  it("then every docx-covered letter has a non-empty expanded description", () => {
+    for (const letterId of DOCX_COVERED) {
+      expect(getLetterArticulation(letterId).detailText?.trim(), letterId).not.toBe("");
+    }
+  });
+
+  it("then letters absent from the docx keep the source-panel fallback", () => {
+    for (const letterId of ["ц", "ъ", "ь"] as const) {
+      expect(getLetterArticulation(letterId).detailText, letterId).toBeUndefined();
+    }
+  });
+
+  it("then A uses the user-provided wording and image", () => {
+    const entry = getLetterArticulation("а");
+    expect(entry.detailText).toBe(
+      "«А» — при изолированном произнесении рот широко раскрыт. Мягкое нёбо поднято и примыкает к задней стенке глотки. Голосовые складки сомкнуты. Кончик языка находится у нижних резцов, края языка касаются нижних боковых зубов. Средняя часть спинки слегка прогибается, а задняя незначительно приподнимается."
+    );
+    expect(entry.detailImageKey).toBe("articulation-a.png");
+    expect(entry.detailImageAlt?.trim()).not.toBe("");
+  });
+});
+
 describe("warm-up exercises", () => {
   it("then provides at least ten exercises with unique ids", () => {
     expect(WARMUP_EXERCISES.length).toBeGreaterThanOrEqual(10);

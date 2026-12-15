@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "key": "articulation-a.png",
+      "path": "images/articulation-a.png",
+      "type": "image",
+      "license": "user-provided",
+      "source": "user-provided: /Users/halapinvv/Documents/Agents/zvukolet/doc/Russian Vowel A Articulation Guide.png",
+      "hash": "sha256:d74dfb726beb7c1040630e199444ec0bbda9e1f15d6b2e7aa45d85ce3016316e",
+      "createdAt": "2026-12-15T00:00:00Z",
+      "qaStatus": "passed"
+    }
+  ]
+}
