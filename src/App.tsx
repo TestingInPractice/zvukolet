@@ -6,7 +6,7 @@ import {
   getActiveSet,
   getLetterContent,
   loadLibrary,
-  MODE_LABELS,
+  MODE_SHORT_LABELS,
   renameSet,
   saveLibrary,
   setActiveSet,
@@ -29,10 +29,11 @@ import { parseHash, routeAfterHashChange, routeToHash, type Route } from "./doma
 import { Constructor } from "./components/Constructor";
 import { ContentPanel } from "./components/ContentPanel";
 import { Keypad } from "./components/Keypad";
+import { HomeControls } from "./components/HomeControls";
 import { LetterEditor } from "./components/LetterEditor";
-import { ModeIndicator } from "./components/ModeIndicator";
 import { PhoneShell } from "./components/PhoneShell";
-import { SetSelector } from "./components/SetSelector";
+import { PrimaryActions } from "./components/PrimaryActions";
+import { SettingsPanel } from "./components/SettingsPanel";
 import { SoundBoard } from "./components/SoundBoard";
 import { SoundsIndex } from "./components/SoundsIndex";
 import { WarmupExercises } from "./components/WarmupExercises";
@@ -56,7 +57,7 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const [donateOpen, setDonateOpen] = useState(false);
   const [soundReturn, setSoundReturn] = useState<"view" | "sounds">("view");
-  const [homeView, setHomeView] = useState<"letters" | "settings">("letters");
+  const [homeView, setHomeView] = useState<"keypad" | "home" | "settings">("home");
   const activeSet = getActiveSet(library);
   const pack = activeSet.pack;
   const keypadLetters = LETTERS.map((letter) => ({
@@ -117,7 +118,7 @@ export default function App() {
       return;
     }
     setDevice(powerOn(device));
-    setHomeView("letters");
+    setHomeView("home");
     navigate({ name: "phone" });
     setNotice("");
   }
@@ -128,7 +129,7 @@ export default function App() {
 
   function handleSelectLetter(letterId: LetterId) {
     setDevice(selectLetter(device, letterId));
-    setHomeView("letters");
+    setHomeView("keypad");
     navigate({ name: "view", letterId });
   }
 
@@ -167,6 +168,23 @@ export default function App() {
 
   function handleBackToKeypad() {
     setDevice(clearSelection(device));
+    setHomeView("keypad");
+    navigate({ name: "phone" });
+  }
+
+  function handleBackToHome() {
+    setDevice(clearSelection(device));
+    setHomeView("home");
+    navigate({ name: "phone" });
+  }
+
+  function handleBackToSettings() {
+    setHomeView("settings");
+    navigate({ name: "phone" });
+  }
+
+  function handleOpenSettings() {
+    setHomeView("settings");
     navigate({ name: "phone" });
   }
 
@@ -271,20 +289,20 @@ export default function App() {
     </div>
   );
 
-  if (device.poweredOn && route.name === "phone" && homeView === "letters") {
+  if (device.poweredOn && route.name === "phone" && homeView === "keypad") {
     screen = (
       <div className="flex min-h-0 flex-1 flex-col gap-2">
         <div className="flex shrink-0 items-center justify-between gap-3 px-4">
           <button
             type="button"
-            onClick={() => setHomeView("settings")}
-            aria-label="Назад в настройки"
+            onClick={handleBackToHome}
+            aria-label="Назад на главный экран"
             className="min-h-[56px] rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
           >
             ← Назад
           </button>
           <span className="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-ink-soft ring-1 ring-line">
-            {MODE_LABELS[device.mode]}
+            {MODE_SHORT_LABELS[device.mode]}
           </span>
         </div>
         <div className="min-h-0 flex-1 px-2">
@@ -292,52 +310,28 @@ export default function App() {
         </div>
       </div>
     );
+  } else if (device.poweredOn && route.name === "phone" && homeView === "settings") {
+    screen = (
+      <SettingsPanel
+        onBack={handleBackToHome}
+        onOpenConstructor={() => navigate({ name: "constructor" })}
+      />
+    );
   } else if (device.poweredOn && route.name === "phone") {
     screen = (
       <div className="space-y-4">
-        <SetSelector
+        <HomeControls
           activeSetId={library.activeSetId}
-          onSelect={handleSelectSet}
+          mode={device.mode}
+          onSelectMode={handleSelectMode}
+          onSelectSet={handleSelectSet}
           sets={library.sets}
         />
-        <ModeIndicator mode={device.mode} onSelect={handleSelectMode} />
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            onClick={() => navigate({ name: "constructor" })}
-            className="min-h-[64px] rounded-2xl bg-surface px-3 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] active:bg-peach/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
-          >
-            Наборы слов
-          </button>
-          <button
-            type="button"
-            onClick={() => setDonateOpen(true)}
-            className="min-h-[64px] rounded-2xl bg-sun px-3 font-semibold text-ink shadow-sm transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
-          >
-            Поддержать проект
-          </button>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: "exercises" })}
-          className="min-h-[64px] w-full rounded-2xl bg-cream px-3 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
-        >
-          Разминка для язычка
-        </button>
-        <button
-          type="button"
-          onClick={() => navigate({ name: "sounds" })}
-          className="min-h-[64px] w-full rounded-2xl bg-surface px-3 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
-        >
-          Как произносить буквы
-        </button>
-        <button
-          type="button"
-          onClick={() => setHomeView("letters")}
-          className="min-h-[64px] w-full rounded-2xl bg-sun px-3 text-lg font-semibold text-ink shadow-sm transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
-        >
-          Показать буквы
-        </button>
+        <PrimaryActions
+          onOpenLetters={() => setHomeView("keypad")}
+          onOpenSounds={() => navigate({ name: "sounds" })}
+          onOpenWarmup={() => navigate({ name: "exercises" })}
+        />
       </div>
     );
   } else if (device.poweredOn && route.name === "view") {
@@ -379,18 +373,18 @@ export default function App() {
   } else if (device.poweredOn && route.name === "sounds") {
     screen = (
       <SoundsIndex
-        onBack={() => navigate({ name: "phone" })}
+        onBack={handleBackToHome}
         onSelectLetter={handleOpenSoundFromIndex}
       />
     );
   } else if (device.poweredOn && route.name === "exercises") {
-    screen = <WarmupExercises onBack={() => navigate({ name: "phone" })} />;
+    screen = <WarmupExercises onBack={handleBackToHome} />;
   } else if (device.poweredOn && route.name === "constructor") {
     screen = (
       <Constructor
         activeSetId={library.activeSetId}
         onAddSet={handleAddSet}
-        onBack={() => navigate({ name: "phone" })}
+        onBack={handleBackToSettings}
         onExport={handleExport}
         onImport={handleImport}
         onOpenLetter={(letterId) => navigate({ name: "editor", letterId })}
@@ -418,21 +412,23 @@ export default function App() {
     screen = (
       <div className="rounded-card bg-surface p-8 text-center shadow-sm ring-1 ring-line">
         <p className="text-xl font-bold text-ink">Экран не найден</p>
-        <button type="button" onClick={() => navigate({ name: "phone" })} className="mt-4 min-h-[56px] rounded-2xl bg-sun px-6 font-semibold text-ink transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky">
+        <button type="button" onClick={handleBackToHome} className="mt-4 min-h-[56px] rounded-2xl bg-sun px-6 font-semibold text-ink transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky">
           К телефону
         </button>
       </div>
     );
   }
 
-  const lettersFullScreen = device.poweredOn && route.name === "phone" && homeView === "letters";
+  const keypadFullScreen = device.poweredOn && route.name === "phone" && homeView === "keypad";
 
   return (
     <PhoneShell
       onPowerClick={handlePower}
+      onSettingsClick={device.poweredOn ? handleOpenSettings : undefined}
+      onSupportClick={() => setDonateOpen(true)}
       poweredOn={device.poweredOn}
-      showHeader={!lettersFullScreen}
-      fullBleed={lettersFullScreen}
+      showHeader={!keypadFullScreen}
+      fullBleed={keypadFullScreen}
     >
       {notice && (
         <p
