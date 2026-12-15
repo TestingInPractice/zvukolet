@@ -9,11 +9,11 @@ type SoundsIndexProps = {
 export function SoundsIndex({ onBack, onSelectLetter }: SoundsIndexProps) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onBack}
-          aria-label="Назад на главный экран"
+          aria-label="Назад"
           className="min-h-[56px] rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
         >
           ← Назад

@@ -22,15 +22,16 @@ export function LetterEditor({ content, onBack, onSave }: LetterEditorProps) {
         onSave(draft);
       }}
     >
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-3xl font-extrabold text-ink">Буква {letter?.char ?? content.letterId}</h1>
+      <div className="flex items-center gap-3">
         <button
           type="button"
+          aria-label="Назад"
           onClick={onBack}
-          className="min-h-[56px] rounded-2xl bg-surface px-5 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
+          className="min-h-[56px] shrink-0 rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
         >
-          К списку
+          ← Назад
         </button>
+        <h1 className="text-3xl font-extrabold text-ink">Буква {letter?.char ?? content.letterId}</h1>
       </div>
 
       <fieldset className="space-y-3 rounded-card bg-surface p-4 shadow-sm ring-1 ring-line">

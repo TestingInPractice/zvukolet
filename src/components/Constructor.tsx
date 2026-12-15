@@ -76,18 +76,19 @@ export function Constructor({
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-label="Назад"
+          onClick={onBack}
+          className="min-h-[56px] shrink-0 rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
+        >
+          ← Назад
+        </button>
         <div>
           <h1 className="text-3xl font-extrabold text-ink">Конструктор набора</h1>
           <p className="text-sm text-ink-soft">Выберите букву, чтобы заполнить или проверить привязки</p>
         </div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="min-h-[56px] rounded-2xl bg-surface px-5 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
-        >
-          Назад
-        </button>
       </div>
 
       <SetSelector

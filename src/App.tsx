@@ -292,8 +292,8 @@ export default function App() {
           <button
             type="button"
             onClick={handleBackToHome}
-            aria-label="Назад на главный экран"
-            className="min-h-[56px] rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
+            aria-label="Назад"
+            className="min-h-[56px] rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
           >
             ← Назад
           </button>
@@ -346,11 +346,20 @@ export default function App() {
         selectedLetterId={route.letterId}
       />
     ) : (
-      <div className="rounded-card bg-surface p-8 text-center shadow-sm ring-1 ring-line">
-        <p className="text-xl font-bold text-ink">Буква не найдена</p>
-        <button type="button" onClick={handleBackToKeypad} className="mt-4 min-h-[56px] rounded-2xl bg-sun px-6 font-semibold text-ink transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky">
-          Назад
-        </button>
+      <div className="space-y-4">
+        <div className="flex items-center">
+          <button
+            type="button"
+            aria-label="Назад"
+            onClick={handleBackToKeypad}
+            className="min-h-[56px] rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
+          >
+            ← Назад
+          </button>
+        </div>
+        <div className="rounded-card bg-surface p-8 text-center shadow-sm ring-1 ring-line">
+          <p className="text-xl font-bold text-ink">Буква не найдена</p>
+        </div>
       </div>
     );
   } else if (device.poweredOn && route.name === "sound") {
@@ -400,17 +409,38 @@ export default function App() {
         onSave={handleSaveLetter}
       />
     ) : (
-      <div className="rounded-card bg-surface p-8 text-center shadow-sm ring-1 ring-line">
-        <p className="text-xl font-bold text-ink">Буква не найдена</p>
+      <div className="space-y-4">
+        <div className="flex items-center">
+          <button
+            type="button"
+            aria-label="Назад"
+            onClick={() => navigate({ name: "constructor" })}
+            className="min-h-[56px] rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
+          >
+            ← Назад
+          </button>
+        </div>
+        <div className="rounded-card bg-surface p-8 text-center shadow-sm ring-1 ring-line">
+          <p className="text-xl font-bold text-ink">Буква не найдена</p>
+        </div>
       </div>
     );
   } else if (device.poweredOn && route.name === "notFound") {
     screen = (
-      <div className="rounded-card bg-surface p-8 text-center shadow-sm ring-1 ring-line">
-        <p className="text-xl font-bold text-ink">Экран не найден</p>
-        <button type="button" onClick={handleBackToHome} className="mt-4 min-h-[56px] rounded-2xl bg-sun px-6 font-semibold text-ink transition duration-[120ms] active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky">
-          К телефону
-        </button>
+      <div className="space-y-4">
+        <div className="flex items-center">
+          <button
+            type="button"
+            aria-label="Назад"
+            onClick={handleBackToHome}
+            className="min-h-[56px] rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
+          >
+            ← Назад
+          </button>
+        </div>
+        <div className="rounded-card bg-surface p-8 text-center shadow-sm ring-1 ring-line">
+          <p className="text-xl font-bold text-ink">Экран не найден</p>
+        </div>
       </div>
     );
   }

@@ -101,6 +101,16 @@ export function ContentPanel({
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
     >
+      <div className="flex items-center">
+        <button
+          type="button"
+          aria-label="Назад"
+          onClick={onBack}
+          className="min-h-[56px] rounded-2xl bg-surface px-4 font-semibold text-ink shadow-sm ring-1 ring-line transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
+        >
+          ← Назад
+        </button>
+      </div>
       <div className="rounded-card bg-surface p-5 shadow-sm ring-1 ring-line">
         <p className="text-sm font-semibold text-ink-soft">{MODE_LABELS[mode]}</p>
         <p className="text-[clamp(4.5rem,22vw,7rem)] font-extrabold leading-none text-ink">{selectedLetterId}</p>
@@ -172,13 +182,6 @@ export function ContentPanel({
         <summary className="cursor-pointer font-semibold">Отладочный ответ</summary>
         <pre className="mt-3 overflow-auto whitespace-pre-wrap">{makeDebugResponse(content, mode, audioResult?.missingAssets ?? [])}</pre>
       </details>
-      <button
-        type="button"
-        onClick={onBack}
-        className="min-h-[64px] w-full rounded-2xl bg-teal font-semibold text-ink shadow-sm transition duration-[120ms] active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky"
-      >
-        Назад к клавиатуре
-      </button>
     </div>
   );
 }
