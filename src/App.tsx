@@ -210,15 +210,11 @@ export default function App() {
   }
 
   function handleSelectSet(setId: string) {
-    const selected = library.sets.find((set) => set.id === setId);
     setLibrary((current) => {
       const next = setActiveSet(current, setId);
       saveLibrary(next);
       return next;
     });
-    if (selected) {
-      setNotice(`Выбран ${selected.name}`);
-    }
   }
 
   function handleAddSet() {
