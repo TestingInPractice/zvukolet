@@ -1,4 +1,4 @@
-const CACHE_NAME = "kidsphone-azbuka-v5";
+const CACHE_NAME = "kidsphone-azbuka-v8";
 const SCOPE_URL = new URL(self.registration.scope);
 const BASE_PATH = SCOPE_URL.pathname.endsWith("/")
   ? SCOPE_URL.pathname
@@ -12,6 +12,28 @@ const PRECACHE_URLS = [
 
 function toScopedPath(value) {
   return new URL(value, SCOPE_URL).pathname;
+}
+
+async function precacheMedia(cache) {
+  let paths = [];
+  try {
+    const res = await fetch(`${BASE_PATH}sw-media.json`, { cache: "no-store" });
+    if (res.ok) {
+      paths = await res.json();
+    }
+  } catch (error) {
+    paths = [];
+  }
+  for (const path of paths) {
+    const url = `${BASE_PATH}${path}`;
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) {
+        await cache.put(url, res.clone());
+      }
+    } catch (error) {
+    }
+  }
 }
 
 self.addEventListener("install", (event) => {
@@ -29,6 +51,7 @@ self.addEventListener("install", (event) => {
         (url) => !PRECACHE_URLS.includes(url),
       );
       await cache.addAll(missingUrls);
+      await precacheMedia(cache);
       await self.skipWaiting();
     })(),
   );
